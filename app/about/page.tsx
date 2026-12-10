@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -23,7 +24,7 @@ export default function AboutPage() {
       </div>
       <div className="about-preview about-page-profile">
         <div className="about-photo-slot">
-          <div className="about-photo-placeholder"><span>PROFILE PHOTOGRAPH</span><strong>AM.</strong><small>Portrait image placement</small></div>
+          <div className="about-profile-image-wrap"><Image src="/images/asimwe-profile.webp" alt="Portrait of Asimwe Manyusi Alphonce" fill sizes="(max-width: 720px) 90vw, 360px" className="about-profile-image" /></div>
           <span className="about-photo-index">ASIMWE MANYUSI ALPHONCE</span>
         </div>
         <div className="about-preview-copy">
