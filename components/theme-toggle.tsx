@@ -1,28 +1,45 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
+function getThemeSnapshot(): Theme {
+  const saved = window.localStorage.getItem("portfolio-theme");
+  if (saved === "light" || saved === "dark") return saved;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function getServerThemeSnapshot(): Theme {
+  return "light";
+}
+
+function subscribeToTheme(onChange: () => void) {
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  window.addEventListener("storage", onChange);
+  window.addEventListener("portfolio-theme-change", onChange);
+  media.addEventListener("change", onChange);
+
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener("portfolio-theme-change", onChange);
+    media.removeEventListener("change", onChange);
+  };
+}
+
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("light");
-  const [ready, setReady] = useState(false);
+  const theme = useSyncExternalStore(subscribeToTheme, getThemeSnapshot, getServerThemeSnapshot);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("portfolio-theme") as Theme | null;
-    const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    const initial = saved ?? preferred;
-    setTheme(initial);
-    document.documentElement.dataset.theme = initial;
-    setReady(true);
-  }, []);
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
 
   function toggleTheme() {
-    const next = theme === "light" ? "dark" : "light";
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
+    const next: Theme = theme === "light" ? "dark" : "light";
     window.localStorage.setItem("portfolio-theme", next);
+    document.documentElement.dataset.theme = next;
+    window.dispatchEvent(new Event("portfolio-theme-change"));
   }
 
   return (
@@ -30,7 +47,7 @@ export function ThemeToggle() {
       className="theme-toggle"
       type="button"
       onClick={toggleTheme}
-      aria-label={ready ? `Switch to ${theme === "light" ? "dark" : "light"} theme` : "Toggle colour theme"}
+      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
       title="Toggle colour theme"
     >
       {theme === "light" ? <Moon size={17} strokeWidth={1.7} /> : <Sun size={17} strokeWidth={1.7} />}
