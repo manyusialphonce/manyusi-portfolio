@@ -48,6 +48,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
+      aria-pressed={theme === "dark"}
       title="Toggle colour theme"
     >
       {theme === "light" ? <Moon size={17} strokeWidth={1.7} /> : <Sun size={17} strokeWidth={1.7} />}
