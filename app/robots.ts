@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://manyusi-portfolio.pages.dev";
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: "https://manyusi-portfolio.pages.dev/sitemap.xml" };
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${base}/sitemap.xml` };
 }
