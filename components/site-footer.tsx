@@ -20,7 +20,7 @@ export function SiteFooter() {
         </div>
         <div className="footer-socials">
           <a href="https://github.com/manyusialphonce" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
-          <a href="mailto:hr@manyusitech.co.tz" aria-label="Email"><Mail size={17} /></a>
+          <a href="mailto:manyusialphonce2002@gmail.com" aria-label="Email"><Mail size={17} /></a>
         </div>
         <p className="footer-location">Based in Tanzania · Building for the world</p>
       </div>
