@@ -24,7 +24,7 @@ export default function AboutPage() {
       </div>
       <div className="about-preview about-page-profile">
         <div className="about-photo-slot">
-          <div className="about-profile-image-wrap"><Image src="/images/asimwe-profile.webp" alt="Portrait of Asimwe Manyusi Alphonce" fill sizes="(max-width: 720px) 90vw, 360px" className="about-profile-image" /></div>
+          <div className="about-profile-image-wrap"><Image src="/images/PXL_20261204_090106957.PORTRAIT.jpg" alt="Portrait of Asimwe Manyusi Alphonce" fill sizes="(max-width: 720px) 90vw, 360px" className="about-profile-image" /></div>
           <span className="about-photo-index">ASIMWE MANYUSI ALPHONCE</span>
         </div>
         <div className="about-preview-copy">
