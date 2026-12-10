@@ -16,7 +16,7 @@ export default function HomePage() {
             <Link className="text-link" href="/contact/">Let’s talk <MoveUpRight size={16} /></Link>
           </div>
         </div>
-        <div className="hero-visual" aria-label="Abstract geometric illustration representing connected systems">
+        <div className="hero-visual" role="img" aria-label="Abstract geometric illustration representing connected systems">
           <div className="visual-orbit orbit-one" />
           <div className="visual-orbit orbit-two" />
           <div className="visual-orbit orbit-three" />
