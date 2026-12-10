@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Github, Mail } from "lucide-react";
 
 export function SiteFooter() {
   return (
@@ -14,11 +14,13 @@ export function SiteFooter() {
         </Link>
       </div>
       <div className="footer-bottom">
-        <Link className="footer-signature" href="/">Asimwe Manyusi Alphonce<span>© {new Date().getFullYear()}</span></Link>
+        <div>
+          <Link className="footer-signature" href="/">Asimwe Manyusi Alphonce<span>© {new Date().getFullYear()}</span></Link>
+          <div className="footer-quick-links"><Link href="/cv/">CV</Link><Link href="/work/">Work</Link><Link href="/contact/">Contact</Link></div>
+        </div>
         <div className="footer-socials">
           <a href="https://github.com/manyusialphonce" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17} /></a>
-          <a href="mailto:hello@manyusitech.co.tz" aria-label="Email"><Mail size={17} /></a>
+          <a href="mailto:hr@manyusitech.co.tz" aria-label="Email"><Mail size={17} /></a>
         </div>
         <p className="footer-location">Based in Tanzania · Building for the world</p>
       </div>
