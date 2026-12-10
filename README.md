@@ -2,24 +2,22 @@
 
 A static-first personal portfolio for **Asimwe Manyusi Alphonce**, Full-Stack Engineer · Product Builder · Systems Thinker.
 
-The site is designed as a premium editorial portfolio: concise homepage, dedicated content routes, accessible light/dark themes, and project case studies grounded in verifiable repository evidence.
+The site uses a restrained editorial visual system, a curated homepage, dedicated project case studies, accessible light/dark themes and content grounded in repository evidence.
 
-## Product principles
+## Principles
 
-- Clear engineering communication over marketing claims.
-- Curated homepage; detailed material lives on dedicated routes.
-- Responsive, keyboard-accessible, reduced-motion-aware interface.
-- No database, authentication, analytics dependency, or dedicated backend.
-- No fabricated clients, user counts, performance metrics, or production claims.
-- Project status and limitations are stated transparently.
+- Keep the homepage focused; put detailed material on dedicated routes.
+- Build responsive layouts with keyboard access and reduced-motion support.
+- Avoid a database, authentication system, analytics dependency or dedicated backend.
+- Do not invent clients, metrics, deployments, qualifications or production claims.
+- State project maturity and known limitations clearly.
 
 ## Stack
 
-- Next.js App Router
-- TypeScript
-- Tailwind CSS
+- Next.js App Router and TypeScript
+- React
 - Static export
-- CSS custom properties for light/dark themes
+- Custom CSS design system with CSS variables
 - Lucide React icons
 
 ## Routes
@@ -27,15 +25,15 @@ The site is designed as a premium editorial portfolio: concise homepage, dedicat
 | Route | Purpose |
 | --- | --- |
 | `/` | Curated homepage |
-| `/work` | Project archive |
-| `/work/[slug]` | Project case studies |
-| `/engineering` | Engineering principles and practices |
-| `/about` | Professional profile |
-| `/capabilities` | Technical capabilities |
-| `/writing` | Writing and research |
-| `/contact` | Contact information |
-| `/cv` | CV availability |
- 
+| `/work/` | Project archive |
+| `/work/[slug]/` | Individual case studies |
+| `/engineering/` | Engineering principles and delivery approach |
+| `/about/` | Professional profile |
+| `/capabilities/` | Technical capabilities |
+| `/writing/` | Writing and research |
+| `/contact/` | Contact details |
+| `/cv/` | CV availability |
+
 ## Local development
 
 Requirements: Node.js 20.9+ and npm.
@@ -59,12 +57,14 @@ The static output is generated in `out/`.
 
 ## Deployment
 
-The project is designed for static hosting. Build with `npm run build` and publish the generated `out/` directory. Hosting configuration is intentionally provider-neutral.
+Build with `npm run build` and publish the generated `out/` directory to a static host. Set `NEXT_PUBLIC_SITE_URL` to the final canonical origin before deployment so metadata, sitemap and robots references use the real domain.
 
 ## Content integrity
 
-Project descriptions distinguish repository evidence from independently verified runtime behaviour. A repository or passing CI workflow is not proof that every feature is deployed or production-ready. Private projects are represented only at a high level; no source code, credentials, private records, or confidential implementation details are published.
+Project descriptions distinguish repository evidence from independently verified runtime behaviour. A passing CI workflow is not proof that every feature is deployed or production-ready. Private projects are excluded from the public showcase unless explicitly approved. No source code, credentials, private records or confidential implementation details are published.
 
-## Current verification status
+The CV route is intentionally marked pending until a current, user-approved CV is supplied. Writing is also marked as unpublished rather than filled with invented articles.
 
-The initial implementation is committed to GitHub. Local package installation, browser testing, accessibility automation, and deployment verification must still be run in a real Node.js environment before calling the site production-verified.
+## Verification status
+
+Source files have been committed to GitHub. Package installation, lint, TypeScript checks, production build, browser testing, accessibility automation and deployment have not yet been executed in a real Node.js environment. Do not treat the site as production-verified until those checks pass.
