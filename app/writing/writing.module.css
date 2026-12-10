@@ -1,0 +1,23 @@
+.page{padding-bottom:100px}
+.hero{max-width:880px;padding:20px 0 78px}
+.hero h1{margin:0;font-size:clamp(50px,6.7vw,84px);line-height:1.03;letter-spacing:-.065em;font-weight:600}
+.hero h1 em,.sectionHead h2 em,.empty h2 em{font-family:var(--font-fraunces),Georgia,serif;font-weight:500}
+.hero>p:not(.eyebrow){max-width:700px;margin:24px 0 0;color:var(--muted);font-size:15px;line-height:1.9}
+.topics{padding:65px 0 75px;border-top:1px solid var(--line)}
+.sectionHead{display:grid;grid-template-columns:1fr .7fr;gap:45px;align-items:end;margin-bottom:35px}
+.sectionHead .eyebrow{margin-bottom:15px}
+.sectionHead h2,.empty h2{margin:0;font-size:clamp(34px,4.5vw,52px);line-height:1.12;letter-spacing:-.055em;font-weight:600}
+.sectionHead>p{max-width:470px;margin:0 0 4px;color:var(--muted);font-size:13px;line-height:1.9}
+.topicGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.topicGrid article{min-height:225px;padding:23px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.topicGrid article>div{display:flex;align-items:center;justify-content:space-between;color:var(--accent)}
+.topicGrid article>div span{color:var(--muted);font:10px var(--font-plex-mono),monospace}
+.topicGrid h3{margin:40px 0 9px;font-size:17px;letter-spacing:-.03em}
+.topicGrid article>p{margin:0;color:var(--muted);font-size:11px;line-height:1.85}
+.empty{position:relative;padding:48px clamp(24px,5vw,55px);background:var(--surface);border:1px solid var(--line)}
+.emptyIcon{display:grid;place-items:center;width:46px;height:46px;margin-bottom:25px;border:1px solid var(--line);border-radius:50%;color:var(--accent)}
+.empty>.eyebrow{margin-bottom:14px}
+.empty h2{font-size:clamp(32px,4vw,46px)}
+.empty>p:not(.eyebrow){max-width:650px;margin:17px 0 0;color:var(--muted);font-size:12px;line-height:1.9}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:27px}
+@media(max-width:760px){.page{padding-bottom:75px}.hero{padding:10px 0 55px}.hero h1{font-size:clamp(46px,11vw,68px)}.hero>p:not(.eyebrow){font-size:14px}.topics{padding:55px 0}.sectionHead{grid-template-columns:1fr;gap:16px;margin-bottom:26px}.sectionHead h2,.empty h2{font-size:36px}.topicGrid{grid-template-columns:1fr}.topicGrid article{min-height:0;padding:22px}.topicGrid h3{margin-top:25px}.empty{padding:34px 22px}.actions{align-items:flex-start;flex-direction:column;gap:18px}.actions .button{width:100%}}

@@ -22,7 +22,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <div className="page-shell section-shell case-study">
       <Link className="back-link" href="/work/"><ArrowLeft size={15} /> Back to work</Link>
-      <div className={`case-hero project-art project-art-${project.accent}`}>
+      <div className={`case-hero project-art project-art-${project.accent} project-art-${project.slug}`}>
         <span className="project-art-grid" />
         <span className="case-monogram">{project.monogram}</span>
         <span className="project-art-caption">{project.category}</span>

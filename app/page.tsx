@@ -25,7 +25,7 @@ export default function HomePage() {
         <div className="hero-v2-copy">
           <p className="eyebrow"><span className="eyebrow-dot" /> ASIMWE MANYUSI ALPHONCE · TANZANIA</p>
           <h1>Software engineer.<br /><em>Product-minded</em><br />problem solver.</h1>
-          <p className="hero-v2-lead">I design and build digital products, web applications and software systems — from the first problem definition to implementation.</p>
+          <p className="hero-v2-lead">I design and build digital products, web applications and software systems, from the first problem definition to implementation.</p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/work/">Explore projects <ArrowUpRight size={17} /></Link>
             <Link className="text-link" href="/contact/">Get in touch <ArrowRight size={16} /></Link>
