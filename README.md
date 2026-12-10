@@ -59,7 +59,9 @@ The static output is generated in `out/`.
 
 ## Deployment
 
-Build with `npm run build` and publish the generated `out/` directory to a static host. Set `NEXT_PUBLIC_SITE_URL` to the final canonical origin before deployment so metadata, sitemap and robots references use the real domain. See [DEPLOYMENT.md](./DEPLOYMENT.md) for the Cloudflare Pages setup.
+The site is configured for **Cloudflare Workers Static Assets**. Run `npm run build` to generate `out/`, then `npx wrangler deploy` to publish the static files using `wrangler.jsonc`. See [DEPLOYMENT.md](./DEPLOYMENT.md) for the existing Workers Builds configuration.
+
+Set `NEXT_PUBLIC_SITE_URL` to the final public HTTPS origin before deployment so metadata, sitemap and robots references use the real domain.
 
 ## Content integrity
 
