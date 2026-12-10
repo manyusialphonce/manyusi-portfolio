@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 const links = [
@@ -16,7 +16,17 @@ const links = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const [openForPath, setOpenForPath] = useState<string | null>(null);
+  const open = openForPath === pathname;
+
+  useEffect(() => {
+    if (!open) return;
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setOpenForPath(null);
+    }
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [open]);
 
   return (
     <header className="site-header">
@@ -36,7 +46,7 @@ export function SiteHeader() {
                 href={link.href}
                 className={active ? "nav-link active" : "nav-link"}
                 aria-current={active ? "page" : undefined}
-                onClick={() => setOpen(false)}
+                onClick={() => setOpenForPath(null)}
               >
                 {link.label}
               </Link>
@@ -58,7 +68,7 @@ export function SiteHeader() {
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={open}
             aria-controls="primary-navigation"
-            onClick={() => setOpen(!open)}
+            onClick={() => setOpenForPath(open ? null : pathname)}
           >
             {open ? <X size={21} /> : <Menu size={21} />}
           </button>
