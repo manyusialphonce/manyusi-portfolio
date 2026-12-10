@@ -100,7 +100,7 @@ export default function HomePage() {
 
       <section className="connect-section section-shell">
         <div><p className="eyebrow">HAVE A PROJECT OR AN IDEA?</p><h2>Let’s make the<br /><em>next thing useful.</em></h2></div>
-        <div className="connect-copy"><p>I’m open to meaningful conversations around software projects, product ideas and engineering collaboration.</p><Link className="button button-primary" href="/contact/">Start a conversation <ArrowUpRight size={17} /></Link><div className="connect-links"><a href="https://github.com/manyusialphonce" target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a><a href="mailto:hr@manyusitech.co.tz"><Mail size={16} /> Email</a></div></div>
+        <div className="connect-copy"><p>I’m open to meaningful conversations around software projects, product ideas and engineering collaboration.</p><Link className="button button-primary" href="/contact/">Start a conversation <ArrowUpRight size={17} /></Link><div className="connect-links"><a href="https://github.com/manyusialphonce" target="_blank" rel="noreferrer"><Github size={16} /> GitHub</a><a href="mailto:manyusialphonce2002@gmail.com"><Mail size={16} /> Email</a></div></div>
       </section>
     </>
   );
