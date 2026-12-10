@@ -1,41 +1,53 @@
-# Deployment — Cloudflare Pages
+# Deployment — Cloudflare Workers Static Assets
 
-This project is a **Next.js static export**. It does not need a server runtime, database, Pages Functions or Workers.
+This project is a **Next.js static export**. It does not need a server runtime, database, Pages Functions or a dedicated backend.
 
-## Cloudflare Pages configuration
+The repository is configured for Cloudflare Workers Static Assets through `wrangler.jsonc`. The build produces the static site in `out/`; Wrangler uploads that directory as the Worker version's static assets.
 
-1. Open the Cloudflare dashboard and go to **Workers & Pages**.
-2. Create an application and choose **Pages** / **Connect to Git**.
-3. Authorise GitHub if prompted, then select `manyusialphonce/manyusi-portfolio`.
-4. Use these build settings:
+## Cloudflare Workers Builds configuration
+
+The existing Cloudflare project `manyusi-portfolio` is a Workers project. Keep using that project; do not create a second project just to host the same static site.
+
+Use these build settings in Workers & Pages > manyusi-portfolio > Settings > Builds:
 
 | Setting | Value |
 | --- | --- |
-| Project name | `manyusi-portfolio` (if available) |
+| Repository | `manyusialphonce/manyusi-portfolio` |
 | Production branch | `main` |
-| Framework preset | Next.js (Static HTML Export), or configure manually |
-| Build command | `npm run build` |
-| Build output directory | `out` |
 | Root directory | `/` |
+| Build command | `npm run build` |
+| Deploy command | `npx wrangler deploy` |
+| Preview builds | Optional |
 
-5. Set the build environment variable `NEXT_PUBLIC_SITE_URL` to the exact production origin Cloudflare assigns, for example `https://manyusi-portfolio.pages.dev`. If Cloudflare assigns a different hostname, use that exact hostname instead.
-6. Save and deploy.
+Do not use `npx wrangler preview` as the deploy command. The Wrangler configuration declares `out/` as the static asset directory.
 
-The repository pins Node.js 24 through `.nvmrc`. If the Pages build environment does not detect that file, set `NODE_VERSION=24` in the Pages build environment variables.
+The repository pins Node.js 24 through `.nvmrc`. If Workers Builds does not detect that file, set `NODE_VERSION=24` in the build environment.
 
-## After the first deployment
+## First successful deployment
 
-- Open the production URL and verify the homepage, navigation, theme toggle, Work filters, all six case studies, contact link and 404 route.
-- Test at narrow mobile width and desktop width.
+1. Commit and push the repository changes to `main`.
+2. Open the existing `manyusi-portfolio` Worker in Cloudflare.
+3. Confirm the build and deploy commands above.
+4. Trigger a new deployment from the latest `main` commit.
+5. In the Worker Settings > Domains & Routes area, ensure the `workers.dev` subdomain is enabled if you want the public `*.workers.dev` address.
+6. Open the assigned URL and verify the homepage and nested routes.
+
+## Canonical URL
+
+After Cloudflare assigns the public URL, set `NEXT_PUBLIC_SITE_URL` to that exact HTTPS origin in the Workers Builds environment variables and redeploy. This ensures canonical metadata, sitemap and robots references use the deployed hostname.
+
+## Verification checklist
+
+- Open the homepage and confirm CSS, fonts and images load.
+- Test the main navigation, light/dark theme toggle and Work filters.
+- Open all six project case studies directly, not only through homepage navigation.
+- Check the Contact link.
 - Confirm `/robots.txt` and `/sitemap.xml` load.
-- Confirm the response includes the headers from `public/_headers`.
-- Set the final production URL in `NEXT_PUBLIC_SITE_URL` if it was not known during the first build, then trigger a new deployment.
-- Add a custom domain only if one is available and intended for this portfolio.
-
-## Automatic deployments
-
-Cloudflare Pages Git integration can deploy new commits pushed to `main` and create preview deployments for other branches. GitHub Actions separately runs dependency, security, TypeScript, ESLint, static-build and exported-link checks.
+- Test a missing route and confirm the custom 404 page is served.
+- Test at narrow mobile and desktop widths.
 
 ## Important
 
-The site is static. Do not configure a Pages Functions binding, database or secrets for this portfolio. The contact action currently uses an email link; it is not a server-backed contact form.
+The site is static. Do not configure a database, API secrets, D1 binding, Pages Functions or an application backend for this portfolio. The contact action currently uses an email link; it is not a server-backed contact form.
+
+GitHub Actions separately runs dependency, security, TypeScript, ESLint, static-build and exported-link checks. A passing CI run does not by itself verify the live Cloudflare deployment.
