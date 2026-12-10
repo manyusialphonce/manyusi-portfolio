@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { ProjectCard } from "@/components/project-card";
-import { projects } from "@/lib/projects";
+import { ProjectBrowser } from "@/components/project-browser";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -16,9 +15,7 @@ export default function WorkPage() {
         <p>A collection of products, experiments and systems I have helped shape. Each project is presented with its context, approach and current level of completion.</p>
       </div>
       <div className="archive-note"><span className="eyebrow-dot" /> PROJECT STATUS IS SHOWN TRANSPARENTLY — NOT EVERY PROJECT IS PRODUCTION-READY.</div>
-      <div className="project-grid archive-grid">
-        {projects.map((project) => <ProjectCard key={project.slug} project={project} />)}
-      </div>
+      <ProjectBrowser />
     </div>
   );
 }
