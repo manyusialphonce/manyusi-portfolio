@@ -1,0 +1,10 @@
+import type { MetadataRoute } from "next";
+import { projects } from "@/lib/projects";
+const base = "https://manyusi-portfolio.pages.dev";
+export default function sitemap(): MetadataRoute.Sitemap {
+  const routes = ["", "/work", "/engineering", "/about", "/capabilities", "/writing", "/contact", "/cv"];
+  return [
+    ...routes.map((route) => ({ url: `${base}${route}/`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: route === "" ? 1 : 0.7 })),
+    ...projects.map((project) => ({ url: `${base}/work/${project.slug}/`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 0.6 })),
+  ];
+}
