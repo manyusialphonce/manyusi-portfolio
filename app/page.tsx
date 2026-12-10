@@ -34,9 +34,9 @@ export default function HomePage() {
             <span>FULL-STACK ENGINEERING</span><i /> <span>PRODUCT DEVELOPMENT</span><i /> <span>SYSTEMS THINKING</span>
           </div>
         </div>
-        <div className="profile-stage" aria-label="Profile photograph will be placed here">
+        <div className="profile-stage" aria-label="Portrait photograph of Asimwe Manyusi Alphonce">
           <div className="profile-frame">
-            <div className="profile-image-wrap"><Image src="/images/asimwe-profile.webp" alt="Asimwe Manyusi Alphonce" fill priority sizes="(max-width: 720px) 90vw, 420px" className="profile-image" /></div>
+            <div className="profile-image-wrap"><Image src="/images/PXL_20261204_090106957.PORTRAIT.jpg" alt="Asimwe Manyusi Alphonce" fill priority sizes="(max-width: 720px) 90vw, 420px" className="profile-image" /></div>
             <div className="profile-frame-caption"><span>ASIMWE MANYUSI ALPHONCE</span><span>FULL-STACK ENGINEER</span></div>
           </div>
           <div className="profile-index">01 / PROFILE</div>
@@ -73,7 +73,7 @@ export default function HomePage() {
 
       <section className="about-preview section-shell">
         <div className="about-photo-slot">
-          <div className="about-working-image-wrap"><Image src="/images/asimwe-working.webp" alt="Asimwe working at a laptop" fill sizes="(max-width: 720px) 90vw, 360px" className="about-working-image" /></div>
+          <div className="about-working-image-wrap"><Image src="/images/PXL_20261001_062633683.NIGHT~2.jpg" alt="Asimwe working at a laptop" fill sizes="(max-width: 720px) 90vw, 360px" className="about-working-image" /></div>
           <span className="about-photo-index">02 / BEHIND THE WORK</span>
         </div>
         <div className="about-preview-copy">
