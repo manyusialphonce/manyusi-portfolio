@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./portfolio-refresh.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Fraunces, IBM_Plex_Mono, Inter } from "next/font/google";
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Asimwe Manyusi Alphonce — Full-Stack Engineer",
-    description: "I build digital products with purpose and precision.",
+    description: "Full-stack engineering, product development and software systems by Asimwe Manyusi Alphonce.",
   },
   robots: { index: true, follow: true },
 };
