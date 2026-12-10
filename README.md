@@ -2,7 +2,7 @@
 
 A static-first personal portfolio for **Asimwe Manyusi Alphonce**, Full-Stack Engineer · Product Builder · Systems Thinker.
 
-The site uses a restrained editorial visual system, a curated homepage, dedicated project case studies, accessible light/dark themes and content grounded in repository evidence.
+The site uses an editorial portfolio layout, a profile-led homepage, dedicated project case studies, capability and engineering sections, accessible light/dark themes and content grounded in repository evidence. Portrait and working-photo placements are reserved in the layout; the supplied photographs will be added as optimised local assets in a subsequent content pass.
 
 ## Principles
 
