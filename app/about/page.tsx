@@ -4,30 +4,46 @@ import { ArrowUpRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About",
-  description: "About Asimwe Manyusi Alphonce, a Tanzania-based Full-Stack Engineer and product builder.",
+  description: "The background, working principles and interests of Asimwe Manyusi Alphonce, a Tanzania-based Full-Stack Engineer.",
 };
+
+const focus = [
+  ["Software engineering", "Building applications with attention to maintainability, security, performance and the people who depend on them."],
+  ["Product development", "Connecting user needs, product requirements and implementation decisions into a useful end-to-end experience."],
+  ["Systems architecture", "Understanding boundaries, data, integrations and trade-offs before complexity becomes difficult to change."],
+];
 
 export default function AboutPage() {
   return (
     <div className="page-shell section-shell">
       <div className="page-intro">
-        <p className="eyebrow">THE PERSON BEHIND THE PRODUCTS</p>
-        <h1>Curious by nature.<br /><em>Intentional</em> by design.</h1>
-        <p>I am Asimwe Manyusi Alphonce — a Tanzania-based Full-Stack Engineer, Product Builder and Systems Thinker.</p>
+        <p className="eyebrow">ABOUT ASIMWE</p>
+        <h1>Engineer by practice.<br /><em>Builder</em> by curiosity.</h1>
+        <p>I am Asimwe Manyusi Alphonce, a Tanzania-based Full-Stack Engineer focused on building practical digital products and reliable software systems.</p>
+      </div>
+      <div className="about-preview about-page-profile">
+        <div className="about-photo-slot">
+          <div className="about-photo-placeholder"><span>PROFILE PHOTOGRAPH</span><strong>AM.</strong><small>Portrait image placement</small></div>
+          <span className="about-photo-index">ASIMWE MANYUSI ALPHONCE</span>
+        </div>
+        <div className="about-preview-copy">
+          <p className="eyebrow">MY PERSPECTIVE</p>
+          <h2>I care about how software works — and <em>who it works for.</em></h2>
+          <p>My work sits across frontend experiences, backend services and system architecture. I enjoy taking a problem, understanding the constraints around it and shaping a solution that is useful, understandable and technically responsible.</p>
+          <p>I value clear reasoning, thoughtful trade-offs, security, maintainability and continuous learning. I would rather make a system easier to understand and operate than add complexity for its own sake.</p>
+          <p>Technology is only part of the work. The outcome should make sense to the people using it, the people maintaining it and the organisation relying on it.</p>
+        </div>
       </div>
       <div className="prose-layout">
-        <p className="eyebrow">MY PERSPECTIVE</p>
+        <p className="eyebrow">AREAS OF FOCUS</p>
         <div className="prose-content">
-          <h2>I care about building things that are useful, understandable and built to last.</h2>
-          <p>My work sits at the intersection of software engineering and product thinking. I enjoy taking an idea, understanding the problem behind it, and shaping a digital solution that is practical for the people who will use it.</p>
-          <p>I move across frontend experiences, backend services and system architecture. That breadth helps me think about the full product: not only how it looks, but how it behaves, how its parts connect and how it can evolve responsibly.</p>
-          <p>I value clear reasoning, thoughtful trade-offs, security, maintainability and continuous learning. I would rather make a system understandable and dependable than add complexity for its own sake.</p>
-          <h2>What guides the work</h2>
+          {focus.map(([title, description]) => <section className="about-focus-item" key={title}><h2>{title}</h2><p>{description}</p></section>)}
+          <h2>What guides my work</h2>
           <ul>
-            <li><strong>Purpose before technology.</strong> Start with the real problem and choose tools that serve it.</li>
-            <li><strong>Clarity over cleverness.</strong> Make systems and decisions easier to understand.</li>
-            <li><strong>Quality as a practice.</strong> Test, verify, document and improve continuously.</li>
-            <li><strong>Build with people in mind.</strong> Technology matters when it makes something better for someone.</li>
+            <li><strong>Understand before implementing.</strong> Make the problem, users and constraints clear.</li>
+            <li><strong>Respect existing work.</strong> Audit before changing and preserve functionality that already works.</li>
+            <li><strong>Prefer clarity.</strong> Keep architecture, code and decisions understandable.</li>
+            <li><strong>Verify the result.</strong> Test assumptions and communicate limitations honestly.</li>
           </ul>
           <div className="prose-cta"><Link className="text-link" href="/engineering/">Explore my engineering approach <ArrowUpRight size={16} /></Link></div>
         </div>
