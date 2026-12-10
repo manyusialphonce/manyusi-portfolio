@@ -78,7 +78,7 @@ export default function HomePage() {
         </div>
         <div className="about-preview-copy">
           <p className="eyebrow">A LITTLE ABOUT ME</p>
-          <h2>I care about how software works — and <em>who it works for.</em></h2>
+          <h2>I care about how software works, and <em>who it works for.</em></h2>
           <p>I am a Tanzania-based Full-Stack Engineer interested in software engineering, product development and system architecture. I enjoy understanding complex problems and shaping practical digital solutions with care for usability, security and maintainability.</p>
           <p>My approach is grounded in understanding first, making deliberate technical decisions, and verifying the result rather than assuming it works.</p>
           <Link className="text-link" href="/about/">More about my background <ArrowUpRight size={16} /></Link>
