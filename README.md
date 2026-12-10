@@ -52,13 +52,14 @@ npm run typecheck
 npm run lint
 npm audit --audit-level=high
 npm run build
+npm run verify:static
 ```
 
 The static output is generated in `out/`.
 
 ## Deployment
 
-Build with `npm run build` and publish the generated `out/` directory to a static host. Set `NEXT_PUBLIC_SITE_URL` to the final canonical origin before deployment so metadata, sitemap and robots references use the real domain.
+Build with `npm run build` and publish the generated `out/` directory to a static host. Set `NEXT_PUBLIC_SITE_URL` to the final canonical origin before deployment so metadata, sitemap and robots references use the real domain. See [DEPLOYMENT.md](./DEPLOYMENT.md) for the Cloudflare Pages setup.
 
 ## Content integrity
 
@@ -70,4 +71,4 @@ The CV route is intentionally marked pending until a current, user-approved CV i
 
 The latest GitHub Actions run passed dependency installation, TypeScript checking, ESLint and the Next.js production static build. npm reported **zero known dependency vulnerabilities** at that run. The build generated the static routes, including all six project case studies.
 
-Manual browser testing across target screen sizes, accessibility automation, link verification and deployment checks remain outstanding. Do not treat the site as fully production-verified until those checks are completed.
+Automated exported-route and local-link checks are included in CI. Manual browser testing across target screen sizes, accessibility automation and deployment checks remain outstanding. Do not treat the site as fully production-verified until those checks are completed.
