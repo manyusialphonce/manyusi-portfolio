@@ -41,3 +41,6 @@ jobs:
 
       - name: Production static build
         run: npm run build
+
+      - name: Verify exported routes and local links
+        run: npm run verify:static
