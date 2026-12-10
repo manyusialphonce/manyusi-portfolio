@@ -36,7 +36,7 @@ The site uses a restrained editorial visual system, a curated homepage, dedicate
 
 ## Local development
 
-Requirements: Node.js 20.9+ and npm.
+Requirements: Node.js 22.13+ or 24 and npm.
 
 ```bash
 npm install
@@ -48,8 +48,9 @@ Open http://localhost:3000.
 ## Quality checks
 
 ```bash
-npm run lint
 npm run typecheck
+npm run lint
+npm audit --audit-level=high
 npm run build
 ```
 
@@ -67,4 +68,6 @@ The CV route is intentionally marked pending until a current, user-approved CV i
 
 ## Verification status
 
-Source files have been committed to GitHub. Package installation, lint, TypeScript checks, production build, browser testing, accessibility automation and deployment have not yet been executed in a real Node.js environment. Do not treat the site as production-verified until those checks pass.
+The latest GitHub Actions run passed dependency installation, TypeScript checking, ESLint and the Next.js production static build. npm reported **zero known dependency vulnerabilities** at that run. The build generated the static routes, including all six project case studies.
+
+Manual browser testing across target screen sizes, accessibility automation, link verification and deployment checks remain outstanding. Do not treat the site as fully production-verified until those checks are completed.
