@@ -45,7 +45,7 @@ export function ProjectBrowser() {
         </label>
         <p className="result-count" aria-live="polite">{filtered.length} {filtered.length === 1 ? "project" : "projects"}</p>
       </div>
-      <div className="filter-list" aria-label="Filter projects by category">
+      <div className="filter-list" role="group" aria-label="Filter projects by category">
         {categories.map((item) => (
           <button
             key={item}
