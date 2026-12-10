@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/lib/projects";
-const base = "https://manyusi-portfolio.pages.dev";
+const base = process.env.NEXT_PUBLIC_SITE_URL ?? "https://manyusi-portfolio.pages.dev";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["", "/work", "/engineering", "/about", "/capabilities", "/writing", "/contact", "/cv"];
   return [
