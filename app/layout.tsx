@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     locale: "en_TZ",
     siteName: "Asimwe Manyusi Alphonce",
     title: "Asimwe Manyusi Alphonce — Full-Stack Engineer",
-    description: "I build digital products with purpose and precision.",
+    description: "Full-stack engineering, product development and software systems by Asimwe Manyusi Alphonce.",
   },
   twitter: {
     card: "summary_large_image",
@@ -38,8 +38,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f1e9" },
-    { media: "(prefers-color-scheme: dark)", color: "#111311" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#141918" },
   ],
 };
 
