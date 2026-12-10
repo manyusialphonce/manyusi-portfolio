@@ -35,7 +35,7 @@ export default function AboutPage() {
     <div className="page-shell section-shell about-page">
       <div className="page-intro">
         <p className="eyebrow">GET TO KNOW ME</p>
-        <h1>I'm Asimwe Manyusi<br /><em>Alphonce.</em></h1>
+        <h1>I&apos;m Asimwe Manyusi<br /><em>Alphonce.</em></h1>
         <p>I’m a Full-Stack Engineer, software developer and technology builder from Tanzania. I build digital products and systems, and I enjoy taking an idea from the first question—“How could this work?”—to a solution people can actually use.</p>
       </div>
 
