@@ -26,17 +26,22 @@ export function SiteHeader() {
           <span className="wordmark-name">Asimwe Manyusi<br />Alphonce</span>
         </Link>
 
-        <nav className={`desktop-nav ${open ? "nav-open" : ""}`} aria-label="Main navigation">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={pathname.startsWith(link.href.slice(0, -1)) ? "nav-link active" : "nav-link"}
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav id="primary-navigation" className={`desktop-nav ${open ? "nav-open" : ""}`} aria-label="Main navigation">
+          {links.map((link) => {
+            const route = link.href.slice(0, -1);
+            const active = pathname === route || pathname.startsWith(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={active ? "nav-link active" : "nav-link"}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           <Link className="mobile-contact-link" href="/contact/" onClick={() => setOpen(false)}>
             Let’s talk <ArrowUpRight size={15} />
           </Link>
@@ -52,6 +57,7 @@ export function SiteHeader() {
             type="button"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={open}
+            aria-controls="primary-navigation"
             onClick={() => setOpen(!open)}
           >
             {open ? <X size={21} /> : <Menu size={21} />}
