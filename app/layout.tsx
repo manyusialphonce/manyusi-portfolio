@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Asimwe Manyusi Alphonce — Full-Stack Engineer",
-    description: "I build digital products with purpose and precision.",
+    description: "Full-stack engineering, product development and software systems by Asimwe Manyusi Alphonce.",
   },
   robots: { index: true, follow: true },
 };
