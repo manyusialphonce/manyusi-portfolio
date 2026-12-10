@@ -2,7 +2,7 @@
 
 A static-first personal portfolio for **Asimwe Manyusi Alphonce**, Full-Stack Engineer · Product Builder · Systems Thinker.
 
-The site uses an editorial portfolio layout, a profile-led homepage, dedicated project case studies, capability and engineering sections, accessible light/dark themes and content grounded in repository evidence. Portrait and working-photo placements are reserved in the layout; the supplied photographs will be added as optimised local assets in a subsequent content pass.
+The site uses an editorial portfolio layout, a profile-led homepage, dedicated project case studies, capability and engineering sections, accessible light/dark themes and content grounded in repository evidence. The homepage currently uses local portrait and working photographs from the supplied image set. Additional project screenshots and supporting media can be added in a later content pass.
 
 ## Principles
 
@@ -71,6 +71,6 @@ The CV route is intentionally marked pending until a current, user-approved CV i
 
 ## Verification status
 
-The latest GitHub Actions run passed dependency installation, TypeScript checking, ESLint and the Next.js production static build. npm reported **zero known dependency vulnerabilities** at that run. The build generated the static routes, including all six project case studies.
+The latest GitHub Actions run passed dependency installation, TypeScript checking, ESLint and the Next.js production static build. The Cloudflare Workers build for the merged `main` commit also completed successfully. npm reported **zero known dependency vulnerabilities** at the recorded audit run. The build generated the static routes, including all six project case studies.
 
-Automated exported-route and local-link checks are included in CI. Manual browser testing across target screen sizes, accessibility automation and deployment checks remain outstanding. Do not treat the site as fully production-verified until those checks are completed.
+Automated exported-route and local-link checks are included in CI. Manual browser testing across target screen sizes and accessibility automation remain outstanding. A successful Cloudflare build confirms the deployment pipeline completed, but the live site still needs a manual route, asset and responsive-layout review before it can be described as fully production-verified.
