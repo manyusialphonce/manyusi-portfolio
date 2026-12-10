@@ -1,0 +1,52 @@
+import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+
+const siteUrl = "https://manyusi-portfolio.pages.dev";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Asimwe Manyusi Alphonce — Full-Stack Engineer",
+    template: "%s — Asimwe Manyusi Alphonce",
+  },
+  description:
+    "The personal portfolio of Asimwe Manyusi Alphonce — Full-Stack Engineer, Product Builder and Systems Thinker based in Tanzania.",
+  applicationName: "Asimwe Manyusi Alphonce Portfolio",
+  openGraph: {
+    type: "website",
+    locale: "en_TZ",
+    siteName: "Asimwe Manyusi Alphonce",
+    title: "Asimwe Manyusi Alphonce — Full-Stack Engineer",
+    description: "I build digital products with purpose and precision.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Asimwe Manyusi Alphonce — Full-Stack Engineer",
+    description: "I build digital products with purpose and precision.",
+  },
+  robots: { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f1e9" },
+    { media: "(prefers-color-scheme: dark)", color: "#111311" },
+  ],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <SiteHeader />
+        <main id="main-content">{children}</main>
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}
