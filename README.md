@@ -1,4 +1,4 @@
-# Asimwe Manyusi Alphonce — Portfolio
+# Asimwe Manyusi Alphonce | Portfolio
 
 A static-first personal portfolio for **Asimwe Manyusi Alphonce**, Full-Stack Engineer · Product Builder · Systems Thinker.
 
