@@ -3,7 +3,7 @@ import { projects } from "@/lib/projects";
 
 export const dynamic = "force-static";
 
-const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://manyusi-portfolio.pages.dev").replace(/\/+$/, "");
+const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://manyusialphonce.pages.dev").replace(/\/+$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = ["", "/work", "/engineering", "/about", "/capabilities", "/writing", "/contact", "/cv"];
