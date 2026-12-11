@@ -96,3 +96,37 @@ undefined
 @media(prefers-reduced-motion:reduce){
   .profile-image{transition:none}
 }
+
+
+/* Mobile refinement: keep portrait photography balanced without stretching source files. */
+@media(max-width:720px){
+  .profile-stage{width:min(100%,340px);padding-right:12px}
+  .profile-image-wrap{aspect-ratio:1.08/1}
+  .about-photo-slot{width:min(100%,340px)}
+  .about-working-image-wrap{aspect-ratio:1.12/1}
+  .about-story-photo{width:min(100%,340px);padding-right:14px;padding-bottom:18px}
+  .about-story-photo .about-profile-image-wrap{aspect-ratio:1.08/1;max-height:360px}
+  .about-focus-card{min-height:190px}
+  .about-focus-card p{font-size:11px;line-height:1.75}
+  .about-journey-content article{grid-template-columns:38px minmax(0,1fr);gap:13px}
+  .about-tech-row p{overflow-wrap:anywhere}
+  .about-outside h2{overflow-wrap:anywhere}
+  .case-heading,.case-facts,.case-content{min-width:0}
+  .case-heading h1,.case-summary,.case-content p,.case-content li{overflow-wrap:anywhere}
+  .case-limitations{margin-inline:0}
+  .project-card-meta>div{min-width:0}
+  .project-card h3{overflow-wrap:anywhere}
+  .footer-bottom>div:first-child{min-width:0}
+  .footer-signature{display:inline-flex;flex-wrap:wrap;gap:6px}
+  .footer-signature span{margin-left:0}
+}
+@media(max-width:380px){
+  .hero-v2-copy h1{font-size:clamp(43px,12vw,52px)}
+  .profile-frame-caption{align-items:flex-start;flex-direction:column;gap:3px}
+  .hero-v2-proof{font-size:6px;letter-spacing:.04em}
+  .about-focus-grid{grid-template-columns:1fr}
+  .about-focus-card{min-height:0;padding:20px}
+  .about-focus-card h3{margin-top:25px;font-size:15px}
+  .about-focus-card p{font-size:11px}
+  .about-outside{padding-inline:18px}
+}
