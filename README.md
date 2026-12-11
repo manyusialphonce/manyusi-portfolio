@@ -59,9 +59,7 @@ The static output is generated in `out/`.
 
 ## Deployment
 
-The site is configured for **Cloudflare Workers Static Assets**. Run `npm run build` to generate `out/`, then `npx wrangler deploy` to publish the static files using `wrangler.jsonc`. See [DEPLOYMENT.md](./DEPLOYMENT.md) for the existing Workers Builds configuration.
-
-Set `NEXT_PUBLIC_SITE_URL` to the final public HTTPS origin before deployment so metadata, sitemap and robots references use the real domain.
+The site is deployed through **Cloudflare Pages** from the `main` branch. The Next.js static export generates the `out/` directory, which Pages publishes. Set `NEXT_PUBLIC_SITE_URL=https://manyusialphonce.pages.dev` in the Pages production environment so metadata, sitemap and robots references use the intended public hostname. See [DEPLOYMENT.md](./DEPLOYMENT.md) for the active Pages configuration and the retained legacy Workers setup.
 
 ## Content integrity
 
@@ -71,6 +69,6 @@ The CV route is intentionally marked pending until a current, user-approved CV i
 
 ## Verification status
 
-The latest GitHub Actions run passed dependency installation, TypeScript checking, ESLint and the Next.js production static build. The Cloudflare Workers build for the merged `main` commit also completed successfully. npm reported **zero known dependency vulnerabilities** at the recorded audit run. The build generated the static routes, including all six project case studies.
+GitHub Actions has passed dependency installation, TypeScript checking, ESLint, the Next.js production static build and exported-route/local-link verification for the merged responsive update. Cloudflare Pages also reported a successful preview deployment. The legacy Cloudflare Workers build is a separate integration and has reported a failure on the responsive-update commit; it is not the active Pages deployment. npm reported **zero known dependency vulnerabilities** at the recorded audit run.
 
-Automated exported-route and local-link checks are included in CI. Manual browser testing across target screen sizes and accessibility automation remain outstanding. A successful Cloudflare build confirms the deployment pipeline completed, but the live site still needs a manual route, asset and responsive-layout review before it can be described as fully production-verified.
+Automated exported-route and local-link checks are included in CI. Manual browser testing across target screen sizes, live production-route checks and accessibility automation remain outstanding. A successful Pages preview and passing CI do not by themselves prove that the production hostname, all assets and responsive layouts have been visually verified.
