@@ -1,4 +1,4 @@
-# Deployment — Cloudflare Workers Static Assets
+# Deployment | Cloudflare Workers Static Assets
 
 This project is a **Next.js static export**. It does not need a server runtime, database, Pages Functions or a dedicated backend.
 
