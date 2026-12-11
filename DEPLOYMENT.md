@@ -1,53 +1,48 @@
-# Deployment | Cloudflare Workers Static Assets
+# Deployment | Cloudflare Pages
 
 This project is a **Next.js static export**. It does not need a server runtime, database, Pages Functions or a dedicated backend.
 
-The repository is configured for Cloudflare Workers Static Assets through `wrangler.jsonc`. The build produces the static site in `out/`; Wrangler uploads that directory as the Worker version's static assets.
+## Active hosting: Cloudflare Pages
 
-## Cloudflare Workers Builds configuration
+The portfolio is connected to the Cloudflare Pages project **manyusialphonce**. The intended production hostname is:
 
-The existing Cloudflare project `manyusi-portfolio` is a Workers project. Keep using that project; do not create a second project just to host the same static site.
+- `https://manyusialphonce.pages.dev`
 
-Use these build settings in Workers & Pages > manyusi-portfolio > Settings > Builds:
+The GitHub repository is connected to Pages. Keep the production branch set to `main`, root directory set to `/`, build command set to `npm run build`, and output directory set to `out`. Use Node.js 24 (the repository pins Node 24 through `.nvmrc`). The project uses Next.js static export, so no Pages Functions or backend runtime are required.
+
+### Build settings
 
 | Setting | Value |
 | --- | --- |
 | Repository | `manyusialphonce/manyusi-portfolio` |
 | Production branch | `main` |
 | Root directory | `/` |
+| Framework preset | `Next.js (Static HTML Export)` |
 | Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
-| Preview builds | Optional |
+| Build output directory | `out` |
+| Node.js | `24` |
 
-Do not use `npx wrangler preview` as the deploy command. The Wrangler configuration declares `out/` as the static asset directory.
+### Canonical site URL
 
-The repository pins Node.js 24 through `.nvmrc`. If Workers Builds does not detect that file, set `NODE_VERSION=24` in the build environment.
+Set `NEXT_PUBLIC_SITE_URL=https://manyusialphonce.pages.dev` in the Cloudflare Pages production environment variables, then trigger a new production deployment. The source fallback uses the same hostname, but the explicit environment variable keeps metadata, sitemap and robots references aligned with the deployed domain. Configure the variable for preview deployments too if preview metadata should use the preview hostname; otherwise previews will intentionally retain the production canonical URL.
 
-## First successful deployment
+## Legacy Cloudflare Workers configuration
 
-1. Commit and push the repository changes to `main`.
-2. Open the existing `manyusi-portfolio` Worker in Cloudflare.
-3. Confirm the build and deploy commands above.
-4. Trigger a new deployment from the latest `main` commit.
-5. In the Worker Settings > Domains & Routes area, ensure the `workers.dev` subdomain is enabled if you want the public `*.workers.dev` address.
-6. Open the assigned URL and verify the homepage and nested routes.
-
-## Canonical URL
-
-After Cloudflare assigns the public URL, set `NEXT_PUBLIC_SITE_URL` to that exact HTTPS origin in the Workers Builds environment variables and redeploy. This ensures canonical metadata, sitemap and robots references use the deployed hostname.
+The repository retains `wrangler.jsonc` for the previously configured Worker project `manyusi-portfolio`. It is not used by the active Pages deployment. Do not run `npx wrangler deploy` as part of the Pages deployment workflow. The legacy Worker can remain available until the Pages production deployment and all public routes have been independently verified. A failure in the legacy Workers Builds check is separate from a successful Pages deployment; inspect its Cloudflare build log before deciding whether to disable or remove that old integration.
 
 ## Verification checklist
 
-- Open the homepage and confirm CSS, fonts and images load.
+- Open the production homepage and confirm CSS, fonts and images load.
 - Test the main navigation, light/dark theme toggle and Work filters.
 - Open all six project case studies directly, not only through homepage navigation.
-- Check the Contact link.
-- Confirm `/robots.txt` and `/sitemap.xml` load.
+- Check the Contact page and verify its mailto-based form clearly explains that it opens the visitor's email app rather than submitting to a server.
+- Confirm `/robots.txt` and `/sitemap.xml` use the intended production hostname.
 - Test a missing route and confirm the custom 404 page is served.
-- Test at narrow mobile and desktop widths.
+- Test narrow mobile, compact tablet and desktop widths.
+- Verify the final `pages.dev` production hostname after the `main` deployment completes.
 
 ## Important
 
 The site is static. Do not configure a database, API secrets, D1 binding, Pages Functions or an application backend for this portfolio. The contact action currently uses an email link; it is not a server-backed contact form.
 
-GitHub Actions separately runs dependency, security, TypeScript, ESLint, static-build and exported-link checks. A passing CI run does not by itself verify the live Cloudflare deployment.
+GitHub Actions runs dependency, security, TypeScript, ESLint, static-build and exported-link checks. A passing CI run does not by itself verify the live Cloudflare deployment or visual behaviour on physical devices.
