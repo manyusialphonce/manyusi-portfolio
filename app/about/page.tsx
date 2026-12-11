@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 };
 
 const focus = [
-  { icon: Code2, title: "Building software", text: "I create the parts people use and the systems that make them work—from websites and applications to the services and APIs behind them." },
+  { icon: Code2, title: "Building software", text: "I create the parts people use and the systems that make them work, from websites and applications to the services and APIs behind them." },
   { icon: Layers3, title: "Understanding the whole product", text: "I think about more than how a screen looks. I consider the user's journey, the problem being solved and how all parts of a product fit together." },
-  { icon: ShieldCheck, title: "Making systems dependable", text: "I pay attention to security, data accuracy, testing and how a system behaves when something goes wrong—not only when everything works." },
+  { icon: ShieldCheck, title: "Making systems dependable", text: "I pay attention to security, data accuracy, testing and how a system behaves when something goes wrong, not only when everything works." },
   { icon: Lightbulb, title: "Solving practical problems", text: "I explore ideas and turn them into useful digital solutions, with the needs of real people and organisations in mind." },
 ];
 
@@ -36,13 +36,13 @@ export default function AboutPage() {
       <div className="page-intro">
         <p className="eyebrow">GET TO KNOW ME</p>
         <h1>I&apos;m Asimwe Manyusi<br /><em>Alphonce.</em></h1>
-        <p>I’m a Full-Stack Engineer, software developer and technology builder from Tanzania. I build digital products and systems, and I enjoy taking an idea from the first question—“How could this work?”—to a solution people can actually use.</p>
+        <p>I’m a Full-Stack Engineer, software developer and technology builder from Tanzania. I build digital products and systems. I enjoy taking an idea from the first question, “How could this work?”, to a solution people can actually use.</p>
       </div>
 
       <section className="about-story" aria-labelledby="about-story-title">
         <div className="about-story-photo">
           <div className="about-profile-image-wrap">
-            <Image src="/images/PXL_20261204_090106957.PORTRAIT.jpg" alt="Asimwe Manyusi Alphonce" fill sizes="(max-width: 720px) 90vw, 390px" className="about-profile-image" />
+            <Image src="/images/7383c19728a07ddfc14fb25cac543a9a.webp" alt="Asimwe Manyusi Alphonce working through notes at a desk" fill sizes="(max-width: 720px) 90vw, 390px" className="about-profile-image" />
           </div>
           <span className="about-photo-index">ASIMWE MANYUSI ALPHONCE · TANZANIA</span>
         </div>
