@@ -9,7 +9,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-plex-mono", display: "swap" });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://manyusi-portfolio.pages.dev";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://manyusialphonce.pages.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
