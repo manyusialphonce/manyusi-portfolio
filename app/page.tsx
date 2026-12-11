@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowDown, ArrowRight, ArrowUpRight, Github, Layers3, ShieldCheck, Workflow, Code2, Mail } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import { ProfileSlideshow } from "@/components/profile-slideshow";
