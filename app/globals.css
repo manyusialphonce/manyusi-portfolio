@@ -50,6 +50,7 @@
   --muted:#626a78;
   --line:rgba(25,28,36,.13);
   --accent:#3458c9;
+  --accent-contrast:#fff;
   --accent-soft:#e6ebfb;
   --header:rgba(247,246,242,.93);
   --section-space:clamp(76px,9vw,116px);
@@ -63,6 +64,7 @@
   --muted:#a5afc1;
   --line:rgba(241,243,248,.14);
   --accent:#91a8ff;
+  --accent-contrast:#11151d;
   --accent-soft:#273455;
   --header:rgba(17,21,29,.94);
 }
@@ -74,7 +76,7 @@ p{ text-wrap:pretty }
 .hero-intro,.page-intro>p:last-child{line-height:1.82}
 .nav-link{font-size:12px;letter-spacing:.015em}
 .button,.text-link,.footer-cta{letter-spacing:.01em}
-.button-primary{background:var(--accent);color:#fff}
+.button-primary{background:var(--accent);color:var(--accent-contrast)}
 .button-primary:hover{background:var(--ink);color:var(--bg)}
 .text-link:hover,.project-card h3 a:hover,.footer-socials a:hover{color:var(--accent)}
 .eyebrow-dot{background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
