@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Github, Mail } from "lucide-react";
+import { ArrowUpRight, Facebook, Github, Instagram, Mail } from "lucide-react";
 
 export function SiteFooter() {
   return (
@@ -19,8 +19,10 @@ export function SiteFooter() {
           <div className="footer-quick-links"><Link href="/cv/">CV</Link><Link href="/work/">Work</Link><Link href="/contact/">Contact</Link></div>
         </div>
         <div className="footer-socials">
-          <a href="https://github.com/manyusialphonce" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
-          <a href="mailto:manyusialphonce2002@gmail.com" aria-label="Email"><Mail size={17} /></a>
+          <a href="https://www.instagram.com/manyusiasimwe96?hvrq=dXNnZm9iZDBsNnlz" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><Instagram size={17} /></a>
+          <a href="https://www.facebook.com/share/1K5ABCTqj4/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><Facebook size={17} /></a>
+          <a href="https://github.com/manyusialphonce" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><Github size={17} /></a>
+          <a href="mailto:manyusialphonce2002@gmail.com" aria-label="Email" title="Email"><Mail size={17} /></a>
         </div>
         <p className="footer-location">Based in Tanzania · Building for the world</p>
       </div>
