@@ -1,7 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowDown, ArrowRight, ArrowUpRight, Github, Layers3, ShieldCheck, Workflow, Code2, Mail } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
+import { ProfileSlideshow } from "@/components/profile-slideshow";
 import { projects } from "@/lib/projects";
 
 const disciplines = [
@@ -36,7 +36,7 @@ export default function HomePage() {
         </div>
         <div className="profile-stage" aria-label="Portrait photograph of Asimwe Manyusi Alphonce">
           <div className="profile-frame">
-            <div className="profile-image-wrap"><Image src="/images/PXL_20261204_090106957.PORTRAIT.jpg" alt="Asimwe Manyusi Alphonce" fill priority sizes="(max-width: 720px) 90vw, 420px" className="profile-image" /></div>
+            <ProfileSlideshow />
             <div className="profile-frame-caption"><span>ASIMWE MANYUSI ALPHONCE</span><span>FULL-STACK ENGINEER</span></div>
           </div>
           <div className="profile-index">01 / PROFILE</div>
