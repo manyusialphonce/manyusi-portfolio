@@ -42,7 +42,7 @@ export default function AboutPage() {
       <section className="about-story" aria-labelledby="about-story-title">
         <div className="about-story-photo">
           <div className="about-profile-image-wrap">
-            <Image src="/images/PXL_20261204_090106957.PORTRAIT.jpg" alt="Asimwe Manyusi Alphonce" fill sizes="(max-width: 720px) 90vw, 390px" className="about-profile-image" />
+            <Image src="/images/7383c19728a07ddfc14fb25cac543a9a.webp" alt="Asimwe Manyusi Alphonce working through notes at a desk" fill sizes="(max-width: 720px) 90vw, 390px" className="about-profile-image" />
           </div>
           <span className="about-photo-index">ASIMWE MANYUSI ALPHONCE · TANZANIA</span>
         </div>
