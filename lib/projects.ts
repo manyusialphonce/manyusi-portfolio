@@ -61,7 +61,7 @@ export const projects: Project[] = [
       "Use server-side validation, Turnstile and role-verified sessions for protected actions."
     ],
     evidence: "The repository documents the React/TypeScript application, Cloudflare Pages Functions, D1 data model, report submission, reviewed public threats, a unified sign-in flow, public user registration and server-managed sessions. A production deployment has also been configured.",
-    limitations: "The scanner produces heuristic indicators, not proof that content is safe or malicious. Email verification and password-reset delivery are not implemented; the general user dashboard and remaining administration modules are incomplete. Report submission also depends on the required Cloudflare D1 and Turnstile configuration."
+    limitations: "The scanner produces heuristic indicators, not proof that content is safe or malicious. A basic personal account workspace exists, but persistent scan history, saved items, learning quizzes and progress, and the remaining administration modules are not complete. Email verification and password-reset email delivery are not implemented, so new accounts remain unverified. Report submission also depends on the required Cloudflare D1 and Turnstile configuration."
   },
   {
     slug: "elmkusoma",
