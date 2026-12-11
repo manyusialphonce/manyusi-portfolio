@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
-const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://manyusi-portfolio.pages.dev").replace(/\/+$/, "");
+const base = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://manyusialphonce.pages.dev").replace(/\/+$/, "");
 
 export default function robots(): MetadataRoute.Robots {
   return {
