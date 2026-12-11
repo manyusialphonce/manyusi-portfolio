@@ -129,3 +129,17 @@
   .about-focus-card p{font-size:11px}
   .about-outside{padding-inline:18px}
 }
+
+
+/* Preserve the complete source photograph in every responsive profile frame. */
+.profile-image,
+.about-working-image,
+.about-profile-image{
+  object-fit:contain !important;
+  object-position:center center !important;
+}
+.profile-image-wrap,
+.about-working-image-wrap,
+.about-profile-image-wrap{
+  background:var(--surface2);
+}
