@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Facebook, Github, Instagram, Mail } from "lucide-react";
+import { ArrowUpRight, Facebook, Github, Instagram, Linkedin, Mail } from "lucide-react";
 
 export function SiteFooter() {
   return (
@@ -21,6 +21,7 @@ export function SiteFooter() {
         <div className="footer-socials">
           <a href="https://www.instagram.com/manyusiasimwe96?hvrq=dXNnZm9iZDBsNnlz" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><Instagram size={17} /></a>
           <a href="https://www.facebook.com/share/1K5ABCTqj4/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><Facebook size={17} /></a>
+          <a href="https://www.linkedin.com/in/manyusi-alphonce-20948b341?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><Linkedin size={17} /></a>
           <a href="https://github.com/manyusialphonce" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><Github size={17} /></a>
           <a href="mailto:manyusialphonce2002@gmail.com" aria-label="Email" title="Email"><Mail size={17} /></a>
         </div>
